@@ -1,1 +1,3 @@
-<svg preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="icon-7f6730be--medium-5b607319"><g><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></g></svg>
+<svg width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+    <path d="M13 2v12h-2V2h2zm-9.32.665 4.423 4.207a1.556 1.556 0 0 1 0 2.256L3.68 13.335a1.01 1.01 0 0 1-1.395-.003A.92.92 0 0 1 2.287 12l4.21-4-4.21-4a.92.92 0 0 1-.003-1.332 1.01 1.01 0 0 1 1.395-.003z" fill="#606060" fill-rule="nonzero"/>
+</svg>

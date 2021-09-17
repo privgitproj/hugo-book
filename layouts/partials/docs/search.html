@@ -2,7 +2,10 @@
 <aside class="book-search">
   <div class="book-search-inner">
     <div class="book-search-header">
-      {{ partial "docs/search-input" .}}
+      {{ partial "docs/search-input" (dict "showClose" "true")}}
+      <span class="book-icon-wrapper book-icon-big" id="clear-search">
+        {{ partial "svgs/clear.svg" .}}
+      </span>
       <span class="book-icon-wrapper book-icon-big">
         <label for="search-control">
           {{ partial "svgs/search-close.svg" .}}

@@ -6,11 +6,11 @@
   {{ else }}
    {};
   {{ end }}
-
+  
   indexCfg.doc = {
     id: 'id',
     field: ['title', 'content'],
-    store: ['title', 'href', 'section'],
+    store: ['title', 'href', 'section', 'content', 'version', 'book'],
   };
 
   const index = FlexSearch.create('balance', indexCfg);
@@ -18,9 +18,16 @@
 
   {{ range $index, $page := where .Site.Pages "Kind" "in" (slice "page" "section") }}
   {{ if $page.Content }}
+
+  {{$path := split $page.Path "/"}}
+  {{$book := index $path 0}}
+  {{$version := index $path 1 }}
+  
   index.add({
     'id': {{ $index }},
     'href': '{{ $page.RelPermalink }}',
+    'book': '{{$book}}',
+    'version': {{if eq $book "manual"}}'{{$version}}'{{else}}''{{end}},
     'title': {{ (partial "docs/title" $page) | jsonify }},
     'section': {{ (partial "docs/title" $page.Parent) | jsonify }},
     'content': {{ $page.Plain | jsonify }}

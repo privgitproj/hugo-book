@@ -61,16 +61,38 @@
     if (!input.value) {
       return;
     }
+    const [curBook] = window.location.pathname.slice(1).split('/') || []
+    const {textContent: curVersion = ''} = document.getElementById('current-version') || {}
 
-    const searchHits = window.bookSearchIndex.search(input.value, 10);
+    const searchHits = window.bookSearchIndex.search(input.value, {
+      where: {
+        book: curBook,
+        version: curVersion
+      }
+    });
+
+    const LiNode = element('<li><a href><div class="title-wrap"><div class="left-line"></div><div class="title"></div></div></a></li>');
     searchHits.forEach(function (page) {
-      const li = element('<li><a href><div class="left-line"></div><div class="result"></div></a></li>');
+      const li = LiNode.cloneNode(true);
       const a = li.querySelector('a');
-      const text = a.querySelector(".result");
-      // small = li.querySelector('small');
+      const title = a.querySelector(".title");
       a.href = page.href;
-      text.textContent = page.title;
-      //small.textContent = page.section;
+
+      const matchVal = new RegExp(input.value, 'g')
+      title.innerHTML = page.title.replace(matchVal, `<strong>${input.value}</strong>`);
+
+      const idx = page.content && page.content.indexOf(input.value)
+      if(idx !== -1){
+        const description = element('<div class="description"></div>')
+        const maxLength = 40; //默认展示结果为2行，约40字
+        const fillLen = Math.floor(maxLength - input.value.length) //填充字符数
+        const randomVal = Math.round(fillLen * Math.random())
+        const startIdx = idx - randomVal
+        const sunstrString = page.content.substr( startIdx > 0 ? startIdx : 0 , 100) //截取100个字，css控制显示2行
+        description.innerHTML = sunstrString.replace(matchVal, `<strong>${input.value}</strong>`);
+        a.appendChild(description)
+      }
+      
       results.appendChild(li);
     });
   }

@@ -2,7 +2,9 @@
     var menu = document.querySelector("aside.book-menu nav")
     var toc = document.querySelector(".book-page-aside-inner")
     var zoomContainer = document.querySelector(".book-zoom-container");
-
+    var selectVersionDom = document.querySelector('.select-btn')
+    var selectVersionOptions = document.querySelector('.select-options')
+    
     if (document.readyState === 'complete') {
         domReady();
     } else {
@@ -59,10 +61,20 @@
         })
     }
 
+    var clearSearchBtn = document.querySelector('#clear-search')
+    clearSearchBtn.addEventListener('click', function(){
+        document.querySelector('.book-search input').value = ''
+        document.querySelector('#book-search-results').innerHTML = ''
+    })
+
+
     var headerSearchInput = document.querySelector(".book-header input");
     headerSearchInput.addEventListener("focus", function () {
         var searchControl = document.querySelector("#search-control");
         searchControl.checked = true;
+        setTimeout(()=>{
+            document.querySelector('.book-search input').focus()
+        }, 100)
     })
 
     function removeZoomImage(){
@@ -116,8 +128,25 @@
             }
         }
     }
+
+    function handlerShowOptions(){
+        selectVersionDom.parentNode.classList.add('active')
+    } 
+    function handlerHideOptions(){
+        selectVersionDom.parentNode.classList.remove('active')
+    }
+    function handlerChangeVersion(e){
+        if(e.target.tagName === 'LI') {
+            window.location.href = `${window.location.origin}/manual/${e.target.dataset.val}`
+        }
+    }
+
     function domReady(){
         changeMenuHeight();
         menu.scrollTop = localStorage.getItem("menu.scrollTop");
+        
+        selectVersionDom && selectVersionDom.addEventListener('click', handlerShowOptions)
+        selectVersionDom && selectVersionDom.addEventListener('blur', handlerHideOptions)
+        selectVersionOptions && selectVersionOptions.addEventListener('click', handlerChangeVersion)
     }
 }())
