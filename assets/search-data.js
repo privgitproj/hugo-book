@@ -19,7 +19,7 @@
   {{ range $index, $page := where .Site.Pages "Kind" "in" (slice "page" "section") }}
   {{ if $page.Content }}
 
-  {{$path := split $page.Path "/"}}
+  {{$path := split .Dir "/"}}
   {{$book := index $path 0}}
   {{$version := index $path 1 }}
   
@@ -27,7 +27,7 @@
     'id': {{ $index }},
     'href': '{{ $page.RelPermalink }}',
     'book': '{{$book}}',
-    'version': {{if eq $book "manual"}}'{{$version}}'{{else}}''{{end}},
+    'version': {{if eq $book "manual_history"}}'{{$version}}'{{else}}''{{end}},
     'title': {{ (partial "docs/title" $page) | jsonify }},
     'section': {{ (partial "docs/title" $page.Parent) | jsonify }},
     'content': {{ $page.Plain | jsonify }}

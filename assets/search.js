@@ -62,12 +62,12 @@
       return;
     }
     const [curBook] = window.location.pathname.slice(1).split('/') || []
-    const {textContent: curVersion = ''} = document.getElementById('current-version') || {}
+    const queryVersion = window.curVersion === window.mainVersion ? '' : window.curVersion;
 
     const searchHits = window.bookSearchIndex.search(input.value, {
       where: {
         book: curBook,
-        version: curVersion
+        version: queryVersion
       }
     });
 

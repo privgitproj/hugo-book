@@ -1,10 +1,39 @@
 {{$path := split .Dir "/"}}
+<!-- 当前是哪本书 -->
 {{$book := index $path 0}}
-{{$curVersion := default .FirstSection.Params.mainversion (index $path 1) }}
+{{$mainManual := .GetPage "manual"}}
+<!-- 默认主版本 -->
+{{$mainVersion := $mainManual.Params.version}}
 
+<!-- 当前版本,从url中用 / 分隔，取出版本号 -->
+{{$curVersion := index $path 1 }}
+<!-- 如果当前的书是主版本，设置当前版本为主版本 -->
 {{if eq $book "manual"}}
+  {{$curVersion = $mainVersion}}
+{{end}}
+
+<!-- 挂到全局，切换版本时使用 -->
+<script>
+  window.mainVersion = '{{$mainVersion}}'
+  window.curVersion = '{{$curVersion}}'
+</script>
+
+
+<!-- 拿到所有的版本切片 -->
+{{$allVersion := slice $mainVersion}}
+{{ range $page := readDir "content/manual_history" }}
+  {{if .IsDir}}
+    {{$allVersion = $allVersion | append .Name}}
+  {{end}}
+{{end}}
+
+
+{{if in (slice "manual" "manual_history") $book}}
+  {{ template "book-menu-select-version" (dict "CurVersion" $curVersion "AllVersion" $allVersion) }}
+{{end}}
+
+{{if eq $book "manual_history"}}
   {{ with .Site.GetPage (path.Join $book $curVersion ) }}
-    {{ template "book-menu-select-version" (dict "CurVersion" $curVersion) }}
     {{ template "book-section-children" (dict "Section" . "CurrentPage" $ "IsFirstLevel" true "ShowChild" true) }}
   {{end}}
 {{else}}
@@ -24,15 +53,13 @@
         
         <div class="select-options">
           <ul>
-            {{ range readDir "content/manual" }}
-              {{if .IsDir}}
-                <li data-val="{{.Name}}">
-                  {{.Name}} 
-                  {{- if eq .Name $version}} 
-                    <img src='{{ "svg/selected.svg" | relURL }}' class="selected" alt="selected" />
-                  {{ end }}
-                </li>
-              {{end}}
+            {{ range $v := .AllVersion }}
+              <li data-val="{{$v}}">
+                {{$v}}
+                {{- if eq $v $version}} 
+                  <img src='{{ "svg/selected.svg" | relURL }}' class="selected" alt="selected" />
+                {{ end }}
+              </li>
             {{ end }}
           </ul>
         </div>

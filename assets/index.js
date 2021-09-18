@@ -137,7 +137,13 @@
     }
     function handlerChangeVersion(e){
         if(e.target.tagName === 'LI') {
-            window.location.href = `${window.location.origin}/manual/${e.target.dataset.val}`
+            console.log(e.target.dataset.val);
+            if(e.target.dataset.val === window.mainVersion) {
+                window.location.href = '{{.Site.BaseURL}}'
+            } else {
+                const idx = window.location.href.indexOf('/manual')
+                window.location.href = `${window.location.href.slice(0, idx)}/manual_history/${e.target.dataset.val}`
+            }
         }
     }
 
