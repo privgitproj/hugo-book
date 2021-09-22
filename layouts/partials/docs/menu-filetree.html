@@ -10,7 +10,7 @@
 {{ if (fileExists "manual_history/version.json") }}
   {{$version := getJSON "content/manual_history/version.json"}}
   {{$mainVersion = $version.main}}
-  {{$allVersion = index $version "list"}}
+  {{$allVersion = slice $mainVersion | append (index $version "list")}}
 {{end}}
 
 {{if eq $book "manual"}}
