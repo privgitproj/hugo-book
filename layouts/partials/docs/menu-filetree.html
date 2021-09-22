@@ -21,9 +21,11 @@
 
 <!-- 拿到所有的版本切片 -->
 {{$allVersion := slice $mainVersion}}
-{{ range $page := readDir "content/manual_history" }}
-  {{if .IsDir}}
-    {{$allVersion = $allVersion | append .Name}}
+{{ if (fileExists "content/manual_history")}}
+  {{ range $page := readDir "content/manual_history" }}
+    {{if .IsDir}}
+      {{$allVersion = $allVersion | append .Name}}
+    {{end}}
   {{end}}
 {{end}}
 
