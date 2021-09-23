@@ -5,7 +5,6 @@
 
 (function () {
   const input = document.querySelector('.book-search input');
-  console.log("🚀 ~ file: search.js ~ line 8 ~ input", input)
   const results = document.querySelector('#book-search-results');
 
   if (!input) {
@@ -76,7 +75,7 @@
       const li = LiNode.cloneNode(true);
       const a = li.querySelector('a');
       const title = a.querySelector(".title");
-      a.href = page.href;
+      a.href = `${ '{{.Site.BaseURL}}' }${page.href}`;
 
       const matchVal = new RegExp(input.value, 'g')
       title.innerHTML = page.title.replace(matchVal, `<strong>${input.value}</strong>`);
