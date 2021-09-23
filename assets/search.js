@@ -5,6 +5,7 @@
 
 (function () {
   const input = document.querySelector('.book-search input');
+  console.log("🚀 ~ file: search.js ~ line 8 ~ input", input)
   const results = document.querySelector('#book-search-results');
 
   if (!input) {
@@ -61,12 +62,11 @@
     if (!input.value) {
       return;
     }
-    const [curBook] = window.location.pathname.slice(1).split('/') || []
-    const queryVersion = window.curVersion === window.mainVersion ? '' : window.curVersion;
 
+    const queryVersion = window.curVersion === window.mainVersion ? '' : window.curVersion;
     const searchHits = window.bookSearchIndex.search(input.value, {
       where: {
-        book: curBook,
+        book: window.curBook,
         version: queryVersion
       }
     });

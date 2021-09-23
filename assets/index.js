@@ -137,12 +137,10 @@
     }
     function handlerChangeVersion(e){
         if(e.target.tagName === 'LI') {
-            console.log(e.target.dataset.val);
             if(e.target.dataset.val === window.mainVersion) {
                 window.location.href = '{{.Site.BaseURL}}'
             } else {
-                const idx = window.location.href.indexOf('/manual')
-                window.location.href = `${window.location.href.slice(0, idx)}/manual_history/${e.target.dataset.val}`
+                window.location.href = `${ '{{.Site.BaseURL}}' }/manual_history/${e.target.dataset.val}`
             }
         }
     }
