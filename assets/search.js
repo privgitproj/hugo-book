@@ -46,8 +46,8 @@
     input.removeEventListener('focus', init); // init once
     input.required = true;
 
-    loadScript('{{ "flexsearch.min.js" | relURL }}');
-    loadScript('{{ $searchData.RelPermalink }}', function () {
+    loadScript('{{ "flexsearch.min.js" | absURL }}');
+    loadScript('{{ (path.Base $searchData.RelPermalink) | absURL}}', function () {
       input.required = false;
       search();
     });
