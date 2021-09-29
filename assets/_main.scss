@@ -157,7 +157,12 @@ aside nav,
     height:1rem;
   }
 }
-
+#clear-search{
+  display: none;
+  &.display{
+    display: flex;
+  }
+}
 .book-icon-big{
   svg{
     width : 1.1rem;
@@ -431,7 +436,6 @@ aside nav,
     .select-options{
       display: none;
       width: 156px;
-      padding: 10px 0;
       position: absolute;
       top: 30px;
       right: 0;
@@ -439,16 +443,23 @@ aside nav,
       background: #fff;
       border-radius: 3px;
       box-shadow: 0 12px 24px -6px rgba(48, 48, 48, 0.15), 0 0 1px 0 rgba(48, 48, 48, 0.25);
+      max-height: 220px;
+      overflow-y: auto;
       li{
         width: 100%;
-        margin: 10px 0;
-        padding: 0 10px;
+        padding: 6px 10px;
         line-height: 20px;
         text-align: left;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        color: #303030;
+        font-size: 14px;
+        line-height: 22px;
+        &:hover{
+          background: #f8f8f8;
+        }
       }
     }
 
@@ -653,6 +664,10 @@ a.book-menu-item-inner:hover,a.book-menu-group-item-inner.hascontent:hover{
   small {
     opacity: 0.5;
   }
+
+  .divide{
+    margin: 0 10px;
+  }
 }
 .book-search-header{
   height:80px;
@@ -676,46 +691,69 @@ a.book-menu-item-inner:hover,a.book-menu-group-item-inner.hascontent:hover{
   }
 }
 #book-search-results{
-  li{
-    margin:0;
-    border-bottom: 1px solid rgb(230, 236, 241);
-    a{
-      height:100%;
-      padding: 1.5rem 1.5rem 1rem;
-      color: $text-600;
-      font-size:14px;
-      line-height:1.5;
+  li {
+    text-align: left;
+    padding: 10px 15px;
+
+    &:hover {
+      background: rgba(237, 239, 242, 0.5);
+    }
+
+    a {
       display: block;
-      .title-wrap{
-        display: flex;
-        align-items: center;
-      }
-      strong{
-        font-weight: 600;
-        color: $text-300;
-        color: #1d1e20;
-      }
-      .left-line{
-        height: 20px;
-        display: block;
-        margin: 0px 8px 0px 0px;
-        padding: 0px;
-        border-left: 2px solid $blue;
-      }
-      &:hover{
-        opacity: 1;
-        background:rgb(245, 247, 249);
+    }
+    
+    .title-wrap{
+      padding: 10px 0px;
+    }
+
+    .left-line {
+      width: 2px;
+      height: 14px;
+      margin: 5px 5px 5px 0;
+      background: #242629;
+      display: inline-block;
+      vertical-align: top;
+    }
+
+    .title {
+      line-height: 24px;
+      font-size: 14px;
+      color: #1d1e20;
+      display: inline-block;
+      vertical-align: top;
+      width: calc(100% - 20px);
+      font-weight: 500;
+
+      strong {
+        font-weight: 500;
+        color: #f24e24;
       }
     }
-    .description{
+
+    .description {
       font-size: 12px;
-      margin-top: 10px;
+      line-height: 1.5;
+      padding-left: 7px;
+      color: #6c6f75;
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
       -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2; 
+      -webkit-line-clamp: 2;
+      strong {
+        color: #f24e24;
+        font-weight: 400;
+      }
     }
+  }
+  .empty{
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c6f75;
+    font-size: 14px;
   }
 }
 

@@ -1,7 +1,7 @@
 'use strict';
 
 {{ $searchDataFile := printf "%s.search-data.js" .Language.Lang }}
-{{ $searchData := resources.Get "search-data.js" | resources.ExecuteAsTemplate $searchDataFile . | resources.Minify | resources.Fingerprint }}
+{{ $searchData := resources.Get "search-data.js" | resources.ExecuteAsTemplate $searchDataFile . | resources.Minify}}
 
 (function () {
   const input = document.querySelector('.book-search input');
@@ -15,6 +15,13 @@
   input.addEventListener('keyup', search);
 
   document.addEventListener('keypress', focusSearchFieldOnKeyPress);
+
+  var clearSearchBtn = document.querySelector('#clear-search')
+  clearSearchBtn.addEventListener('click', function(){
+      document.querySelector('.book-search input').value = ''
+      document.querySelector('#book-search-results').innerHTML = ''
+      clearSearchBtn.classList.remove('display')
+  })
 
   /**
    * @param {Event} event
@@ -62,6 +69,8 @@
       return;
     }
 
+    clearSearchBtn.classList.add('display')
+
     const queryVersion = window.curVersion === window.mainVersion ? '' : window.curVersion;
     const searchHits = window.bookSearchIndex.search(input.value, {
       where: {
@@ -69,6 +78,12 @@
         version: queryVersion
       }
     });
+
+    console.log("🚀 ~ file: search.js ~ line 74 ~ search ~ searchHits", searchHits)
+    if(!searchHits.length){
+      results.innerHTML = '<li class="empty">暂无匹配结果</li>'
+      return 
+    }
 
     const LiNode = element('<li><a href><div class="title-wrap"><div class="left-line"></div><div class="title"></div></div></a></li>');
     searchHits.forEach(function (page) {
