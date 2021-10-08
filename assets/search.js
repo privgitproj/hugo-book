@@ -75,10 +75,10 @@
     }
 
     clearSearchBtn.classList.add('display')
-
+    const curBook = window.curBook === 'manual_history' ? 'manual' : window.curBook
     const searchHits = window.bookSearchIndex.search(input.value, {
       where: {
-        book: window.curBook,
+        book: curBook,
         version: window.curVersion
       }
     });
