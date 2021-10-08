@@ -21,13 +21,19 @@
 
   {{$path := split .Dir "/"}}
   {{$book := index $path 0}}
-  {{$version := index $path 1 }}
+  
+  {{$version := ""}}
+  {{ if (fileExists "manual_history/version.json") }}
+    {{$versionInfo := getJSON "content/manual_history/version.json"}}
+    {{$version = $versionInfo.main}}
+  {{end}}
+  
   
   index.add({
     'id': {{ $index }},
     'href': '{{ $page.RelPermalink }}',
     'book': '{{$book}}',
-    'version': {{if eq $book "manual_history"}}'{{$version}}'{{else}}''{{end}},
+    'version': {{if in (slice "manual" "manual_history") $book}}'{{$version}}'{{else}}''{{end}},
     'title': {{ (partial "docs/title" $page) | jsonify }},
     'section': {{ (partial "docs/title" $page.Parent) | jsonify }},
     'content': {{ $page.Plain | jsonify }}

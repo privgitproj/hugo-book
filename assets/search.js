@@ -76,15 +76,13 @@
 
     clearSearchBtn.classList.add('display')
 
-    const queryVersion = window.curVersion === window.mainVersion ? '' : window.curVersion;
     const searchHits = window.bookSearchIndex.search(input.value, {
       where: {
         book: window.curBook,
-        version: queryVersion
+        version: window.curVersion
       }
     });
 
-    console.log("🚀 ~ file: search.js ~ line 74 ~ search ~ searchHits", searchHits)
     if(!searchHits.length){
       results.innerHTML = '<li class="empty">暂无匹配结果</li>'
       return 
