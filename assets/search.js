@@ -54,7 +54,12 @@
     input.required = true;
 
     loadScript('{{ "flexsearch.min.js" | absURL }}');
-    loadScript('{{ (path.Base $searchData.RelPermalink) | absURL}}', function () {
+
+    let path = '{{ (path.Base $searchData.RelPermalink) | absURL}}'
+    if(window.curBook === 'manual_history'){
+      path = `${ '{{ .Site.BaseURL }}' }${window.curBook}/${window.curVersion}/search-data-${window.curVersion}.js`
+    }
+    loadScript(path, function () {
       input.required = false;
       search();
     });

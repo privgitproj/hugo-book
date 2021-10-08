@@ -16,7 +16,7 @@
   const index = FlexSearch.create('balance', indexCfg);
   window.bookSearchIndex = index;
 
-  {{ range $index, $page := where .Site.Pages "Kind" "in" (slice "page" "section") }}
+  {{ range $index, $page := where (where .Site.Pages "Section" "in" (slice "manual" "quick_start")) "Kind" "in" (slice "page" "section") }}
   {{ if $page.Content }}
 
   {{$path := split .Dir "/"}}
