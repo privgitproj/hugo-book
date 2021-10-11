@@ -18,9 +18,9 @@
 
   var clearSearchBtn = document.querySelector('#clear-search')
   clearSearchBtn.addEventListener('click', function(){
-      document.querySelector('.book-search input').value = ''
-      document.querySelector('#book-search-results').innerHTML = ''
-      clearSearchBtn.classList.remove('display')
+    document.querySelector('.book-search input').value = ''
+    document.querySelector('#book-search-results').innerHTML = ''
+    clearSearchBtn.classList.remove('display')
   })
 
   /**
@@ -71,6 +71,7 @@
     }
 
     if (!input.value) {
+      clearSearchBtn.classList.remove('display')
       return;
     }
 
@@ -93,7 +94,8 @@
       const li = LiNode.cloneNode(true);
       const a = li.querySelector('a');
       const title = a.querySelector(".title");
-      a.href = `${ '{{.Site.BaseURL}}' }${page.href}`;
+      const href = window.curBook === 'manual_history' ? page.href.replace('/manual', `/${window.curBook}/${window.curVersion}`) : page.href
+      a.href = `${ '{{.Site.BaseURL}}' }${href}`;
 
       const matchVal = new RegExp(input.value, 'g')
       title.innerHTML = page.title.replace(matchVal, `<strong>${input.value}</strong>`);
