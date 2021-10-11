@@ -250,6 +250,9 @@ aside nav,
 }
 .book-logo-mobile{
   display:none;
+  justify-content: flex-start;
+  align-items: center;
+  transform: scale(0.8);
   img{
     max-width:200px;
     height:1.875rem;
@@ -263,16 +266,19 @@ aside nav,
     max-width:200px;
     height:2rem;
   }
-  .divide{
+}
+.book-logo-desktop, .book-logo-mobile{
+  .divide {
     width: 1px;
     height: 20px;
     margin: 0px 20px;
     background-color: #c7c7c7;
   }
-  .help-text{
+  .help-text {
     font-size: 18px;
     font-weight: 500;
     color: $text-300;
+    white-space: nowrap;
   }
 }
 .book-header-center{
@@ -398,9 +404,9 @@ aside nav,
 .book-menu-select-version{
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: 0 20px 20px 0;
-  width: 100%;
+  justify-content: flex-start;
+  margin: 0px 0 20px 17px;
+  width: 234px;
   text-align: right;
   .text{
     font-size: 14px;
@@ -410,8 +416,10 @@ aside nav,
   }
   .select-version{
     position: relative;
+    flex: 1;
+    z-index: 999;
     .select-btn{
-      width: 156px;
+      width: 100%;
       height: 26px;
       border-radius: 3px;
       border: solid 1px rgba(144, 144, 144, 0.5);
@@ -1111,7 +1119,7 @@ a.book-menu-item-inner:hover,a.book-menu-group-item-inner.hascontent:hover{
     height:60px;
   }
   .book-logo-mobile{
-    display:block;
+    display:flex;
   }
   .book-logo-desktop{
     display:none;
