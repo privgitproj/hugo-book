@@ -16,7 +16,7 @@
 
   document.addEventListener('keypress', focusSearchFieldOnKeyPress);
 
-  var clearSearchBtn = document.querySelector('#clear-search')
+  var clearSearchBtn = document.querySelector('.clear-search')
   clearSearchBtn.addEventListener('click', function(){
     document.querySelector('.book-search input').value = ''
     document.querySelector('#book-search-results').innerHTML = ''

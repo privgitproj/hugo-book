@@ -50,7 +50,7 @@
         <div class="select-options">
           <ul>
             {{ range $v := .AllVersion }}
-              <li data-val="{{$v}}">
+              <li data-val="{{$v}}" class="{{ if eq $v $version}} selected {{ end }}">
                 {{$v}}
                 {{- if eq $v $version}} 
                   <img src='{{ "svg/selected.svg" | relURL }}' class="selected" alt="selected" />

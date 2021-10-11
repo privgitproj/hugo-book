@@ -127,7 +127,7 @@
   }
 
   function handlerShowOptions() {
-    selectVersionDom.parentNode.classList.add("active");
+    selectVersionDom.parentNode.classList.toggle("active");
   }
   function handlerHideOptions() {
     selectVersionDom.parentNode.classList.remove("active");

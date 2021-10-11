@@ -157,17 +157,49 @@ aside nav,
     height:1rem;
   }
 }
-#clear-search{
-  display: none;
-  &.display{
-    display: flex;
-  }
-}
 .book-icon-big{
   svg{
     width : 1.1rem;
     height : 1.1rem;
     vertical-align: middle;
+  }
+}
+.clear-search {
+  display: none;
+
+  &.display {
+    display: flex;
+  }
+}
+.close-search{
+  position: relative;
+  &:hover{
+    .tooltip {
+      display: block;
+    }
+  }
+  .tooltip{
+    display: none;
+    position: absolute;
+    left: -56px;
+    top: 0px;
+    width: 50px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    background: rgba(48, 48, 48, .8);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 3px;
+    &::after{
+      content: '';
+      position: absolute;
+      border: 6px solid transparent;
+      border-left-color: rgba(48, 48, 48, .8);
+      top: 8px;
+      right: -12px;
+    }
   }
 }
 
@@ -453,6 +485,7 @@ aside nav,
       box-shadow: 0 12px 24px -6px rgba(48, 48, 48, 0.15), 0 0 1px 0 rgba(48, 48, 48, 0.25);
       max-height: 220px;
       overflow-y: auto;
+      padding: 5px 0;
       li{
         width: 100%;
         padding: 6px 10px;
@@ -465,6 +498,9 @@ aside nav,
         color: #303030;
         font-size: 14px;
         line-height: 22px;
+        &.selected{
+          color: #338fe5;
+        }
         &:hover{
           background: #f8f8f8;
         }
@@ -644,7 +680,6 @@ a.book-menu-item-inner:hover,a.book-menu-group-item-inner.hascontent:hover{
   .book-search-inner{
     @include fixed;
     width:$search-width;
-    padding-bottom:1rem;
     z-index:3;
     background:#fff;
   }
@@ -699,6 +734,7 @@ a.book-menu-item-inner:hover,a.book-menu-group-item-inner.hascontent:hover{
   }
 }
 #book-search-results{
+  padding: 10px 0;
   li {
     text-align: left;
     padding: 10px 15px;
@@ -712,7 +748,7 @@ a.book-menu-item-inner:hover,a.book-menu-group-item-inner.hascontent:hover{
     }
     
     .title-wrap{
-      padding: 10px 0px;
+      padding: 10px 0px 5px;
     }
 
     .left-line {
@@ -743,7 +779,7 @@ a.book-menu-item-inner:hover,a.book-menu-group-item-inner.hascontent:hover{
       font-size: 12px;
       line-height: 1.5;
       padding-left: 7px;
-      color: #6c6f75;
+      color: #45464a;
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
@@ -762,6 +798,9 @@ a.book-menu-item-inner:hover,a.book-menu-group-item-inner.hascontent:hover{
     justify-content: center;
     color: #6c6f75;
     font-size: 14px;
+    &:hover{
+      background: transparent;
+    }
   }
 }
 
