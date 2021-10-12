@@ -35,7 +35,9 @@
 
 {{ define "partials/get-prev" }}
     {{ $prev := false }}
-    {{ if eq . (.Site.GetPage .Section) }}
+    {{ if and .IsSection .Content .Params.BookFlatSection }}
+        {{ $prev = false}}
+    {{ else if eq . (.Site.GetPage .Section) }}
         {{ $prev = false}}
     {{ else }}
         {{ $prev = .Parent.Pages.Next .}}

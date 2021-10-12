@@ -170,10 +170,18 @@ aside nav,
   &.display {
     display: flex;
   }
+  &:hover{
+    svg path {
+      fill: #8d9199;
+    }
+  }
 }
 .close-search{
   position: relative;
   &:hover{
+    svg path{
+      fill: #338fe5;
+    }
     .tooltip {
       display: block;
     }
@@ -448,8 +456,9 @@ aside nav,
   }
   .select-version{
     position: relative;
-    flex: 1;
     z-index: 999;
+    flex: 1;
+    
     .select-btn{
       width: 100%;
       height: 26px;
@@ -459,6 +468,7 @@ aside nav,
       color: $text-600;
       line-height: 24px;
       padding-left: 10px;
+      cursor: pointer;
   
       display: flex;
       justify-content: space-between;
