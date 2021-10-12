@@ -35,7 +35,9 @@
 
 {{ define "partials/get-prev" }}
     {{ $prev := false }}
-    {{ if eq . (.Site.GetPage .Section) }}
+    {{ if and .IsSection .Content .Params.BookFlatSection }}
+        {{ $prev = false}}
+    {{ else if eq . (.Site.GetPage .Section) }}
         {{ $prev = false}}
     {{ else }}
         {{ $prev = .Parent.Pages.Next .}}
@@ -71,7 +73,17 @@
 
 {{ define "partials/get-next" }}
     {{ $next := false }}
-    {{ if eq . (partial "get-last-leaf-page" (.Site.GetPage .Section)) }}
+
+    {{$path := split .Dir "/"}}
+    {{$book := index $path 0}}
+
+    {{$sectionRange := .Site.GetPage .Section}}
+    {{ if eq $book "manual_history"}}
+        {{$curVersion := index $path 1}}
+        {{$sectionRange = .GetPage (path.Join $book $curVersion)}}
+    {{ end }}
+
+    {{ if eq . (partial "get-last-leaf-page" $sectionRange) }}
         {{ $next = false}}
     {{ else }}
         {{ if and .IsSection .Pages }}

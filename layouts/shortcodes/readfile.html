@@ -1,0 +1,6 @@
+{{$file := .Get "file"}}
+{{- if eq (.Get "markdown") "true" -}}
+    {{with .Page.GetPage $file}}
+        {{.Content}}
+    {{end}}
+{{end}}

@@ -19,14 +19,22 @@
       </div>
       {{- end -}}
     {{- else if .Site.Params.BookLogo -}}
-    <div class="book-logo-desktop">
-      <a href="{{ .Site.BaseURL | relLangURL }}">
+    <div class="book-logo-desktop ">
+      <a href="https://ones.ai">
         <img src="{{ .Site.Params.BookLogo | relURL }}" alt="Logo" />
+      </a>
+      <div class="divide"></div>
+      <a href="{{ .Site.BaseURL | relLangURL }}">
+        <span class="help-text">帮助中心</span>
       </a>
     </div>
     <div class="book-logo-mobile">
-      <a href="{{ .Site.BaseURL | relLangURL }}">
+      <a href="https://ones.ai">
         <img src="{{ .Site.Params.BookLogo | relURL }}" alt="Logo" />
+      </a>
+      <div class="divide"></div>
+      <a href="{{ .Site.BaseURL | relLangURL }}">
+        <span class="help-text">帮助中心</span>
       </a>
     </div>
     {{- else -}}
