@@ -129,9 +129,6 @@
   function handlerShowOptions() {
     selectVersionDom.parentNode.classList.toggle("active");
   }
-  function handlerHideOptions() {
-    selectVersionDom.parentNode.classList.remove("active");
-  }
   function handlerChangeVersion(e) {
     if (e.target.tagName === "LI") {
       if (e.target.dataset.val === window.mainVersion) {
@@ -150,9 +147,13 @@
 
     selectVersionDom &&
       selectVersionDom.addEventListener("click", handlerShowOptions);
-    selectVersionDom &&
-      selectVersionDom.addEventListener("blur", handlerHideOptions);
     selectVersionOptions &&
       selectVersionOptions.addEventListener("click", handlerChangeVersion);
+    selectVersionDom &&
+      selectVersionDom.addEventListener("blur", function () {
+        setTimeout(function () {
+          handlerShowOptions();
+        }, 200);
+      });
   }
 })();

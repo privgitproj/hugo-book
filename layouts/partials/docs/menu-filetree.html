@@ -47,19 +47,19 @@
         <span id="current-version">{{$version}}</span>
         <svg class="arrow" height="1em" width="1em" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentcolor" class="icon-7f6730be--text-3f89f380--pageDocumentIconExpanded-014d853c"><g><polyline points="9 18 15 12 9 6"></polyline></g></svg>
         
-        <div class="select-options">
-          <ul>
-            {{ range $v := .AllVersion }}
-              <li data-val="{{$v}}" class="{{ if eq $v $version}} selected {{ end }}">
-                {{$v}}
-                {{- if eq $v $version}} 
-                  <img src='{{ "svg/selected.svg" | relURL }}' class="selected" alt="selected" />
-                {{ end }}
-              </li>
-            {{ end }}
-          </ul>
-        </div>
       </button>
+      <div class="select-options">
+        <ul>
+          {{ range $v := .AllVersion }}
+            <li data-val="{{$v}}" class="{{ if eq $v $version}} selected {{ end }}">
+              {{$v}}
+              {{- if eq $v $version}} 
+                <img src='{{ "svg/selected.svg" | relURL }}' class="selected" alt="selected" />
+              {{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </div>
     </div>
   </div>
 {{ end }}
